@@ -13,6 +13,9 @@ class CorrectiveRetriever:
             cve
         )
 
+        if context and str(context.get("cve", "")).upper() == str(cve).upper():
+            context["cve_in_graph"] = True
+
         grading = grade_retrieval(
             context
         )
@@ -89,6 +92,7 @@ class CorrectiveRetriever:
 
             return {
                 "cve": record["cve"],
+                "cve_in_graph": True,
                 "description": record["description"],
                 "connections": record["connections"]
             }

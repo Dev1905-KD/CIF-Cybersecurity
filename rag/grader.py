@@ -67,9 +67,11 @@ def grade_retrieval(context):
     score = 0
     reasons = []
 
-    if cve:
+    if context.get("cve_in_graph"):
         score += 1
-        reasons.append("CVE identified")
+        reasons.append("CVE identifier matched in the knowledge graph")
+    elif cve:
+        reasons.append("CVE identifier was parsed but not confirmed in the knowledge graph")
 
     if context.get("description"):
         score += 1
@@ -92,6 +94,17 @@ def grade_retrieval(context):
     if graph_evidence:
         score += 1
         reasons.append("Graph evidence found")
+
+    graph_entities = context.get("graph_entities", [])
+    if graph_entities:
+        score += 1
+        reasons.append(f"{len(graph_entities)} knowledge graph matches found")
+        if any((item.get("name_match_score") or 0) > 0 for item in graph_entities):
+            score += 2
+            reasons.append("Investigation entity matched a graph entity name")
+        if any(item.get("entity_description") for item in graph_entities):
+            score += 1
+            reasons.append("Knowledge graph descriptions available")
 
     semantic_evidence = [
         item for item in context.get("semantic_evidence", [])

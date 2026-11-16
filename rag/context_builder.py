@@ -55,4 +55,25 @@ def build_context(result):
                 f"{connection.get('name') or connection.get('id')}"
             )
 
+    if result.get("graph_entities"):
+        context.append("\nKnowledge Graph Matches:")
+        for entity in result["graph_entities"]:
+            labels = entity.get("entity_type") or []
+            if isinstance(labels, str):
+                labels = [labels]
+            context.append(
+                f"- Entity: {entity.get('entity_name') or entity.get('entity_id')}; "
+                f"ID: {entity.get('entity_id') or 'N/A'}; "
+                f"Type: {', '.join(labels) or 'Unknown'}; "
+                f"Source: {entity.get('source') or 'Not recorded'}; "
+                f"Description: {entity.get('entity_description') or 'Not available'}"
+            )
+            for relationship in entity.get("connections") or []:
+                connected = relationship.get("name") or relationship.get("id")
+                if relationship.get("relationship") and connected:
+                    context.append(
+                        f"  - {relationship.get('relationship')} "
+                        f"{relationship.get('direction', '').lower()}: {connected}"
+                    )
+
     return "\n".join(context)

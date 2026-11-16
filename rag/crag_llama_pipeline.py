@@ -1,3 +1,5 @@
+import sys
+
 from rag.pipeline import CRAGPipeline
 from llm.generator import EvidenceGenerator
 from claim_verification.verifier import ClaimVerifier
@@ -208,10 +210,11 @@ class CRAGLlamaPipeline:
         )
 
         if (
-            status == "irrelevant"
-            or final_retrieval_decision.get(
-                "action"
-            ) == "reject"
+            status != "relevant"
+            or final_retrieval_decision.get("action") in {
+                "reject",
+                "accept_with_review",
+            }
         ):
             return {
                 "status": "insufficient_evidence",
@@ -252,7 +255,15 @@ class CRAGLlamaPipeline:
         # 5. Existing Claim Verification
         # ---------------------------------
         print("\n========== EVIDENCE PASSED TO CLAIM VERIFIER ==========")
-        print(context)
+        try:
+            print(context)
+        except UnicodeEncodeError:
+            output_encoding = sys.stdout.encoding or "utf-8"
+            safe_context = context.encode(
+                output_encoding,
+                errors="backslashreplace"
+            ).decode(output_encoding)
+            print(safe_context)
         claim_verification = (
             self.verifier.verify_claims(
                 answer,

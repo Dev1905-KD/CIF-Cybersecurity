@@ -33,7 +33,24 @@ function human(value: any): string {
   if (value === undefined || value === null || value === "") return "Not reported";
   if (typeof value === "boolean") return value ? "Yes" : "No";
   if (typeof value === "number") return Number.isInteger(value) ? value.toLocaleString() : value.toFixed(3);
+  if (typeof value === "object") return "Details not reported";
   return String(value).replaceAll("_", " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
+}
+function entityLabel(value: any): string {
+  if (value === undefined || value === null) return "Unknown entity";
+  if (typeof value !== "object") return human(value);
+  const entity = obj(value);
+  const label = firstDefined(
+    entity.name, entity.label, entity.display_name, entity.title,
+    entity.cve, entity.cve_id, entity.technique_id, entity.entity_id,
+    entity.id, entity.value, entity.type, entity.stix_type
+  );
+  if (label !== undefined && typeof label !== "object") return human(label);
+  const readable = Object.entries(entity)
+    .filter(([, field]) => field !== undefined && field !== null && typeof field !== "object")
+    .slice(0, 3)
+    .map(([key, field]) => `${human(key)}: ${human(field)}`);
+  return readable.length ? readable.join(" · ") : "Unnamed entity";
 }
 function sentence(value: any): string {
   if (value === undefined || value === null || value === "") return "No explanation was returned for this item.";
@@ -156,7 +173,7 @@ function AgentCard({ label, data }: { label: string; data: any }) {
       <div key={k}><span>{human(k)}</span><StatusPill value={v}/></div>
     )}</div>}
     {asArray(item.entities).length > 0 && <div className="agent-sublist"><strong>Graph entities</strong>{asArray(item.entities).map((e: any, i: number) =>
-      <div className="agent-subrow" key={i}><span>{human(e.cve || e.id || e.name)}</span><StatusPill value={e.exists ? "Present in graph" : "Not found"}/></div>
+      <div className="agent-subrow" key={i}><span>{entityLabel(e)}</span><StatusPill value={obj(e).exists ? "Present in graph" : "Not found"}/></div>
     )}</div>}
     {Object.keys(agentResults).length > 0 && <div className="agent-sublist">
       <strong>Agent assessments contributing to consensus</strong>
@@ -364,7 +381,7 @@ export default function App() {
           <RecordCards items={evidenceItems} kind="evidence"/>
           {graphEntities.length > 0 && <>
             <h3>Knowledge graph entities</h3>
-            <div className="chip-list">{graphEntities.map((e, i) => <span className="entity-chip" key={i}>{human(firstDefined(obj(e).name, obj(e).id, obj(e).type, e))}</span>)}</div>
+            <div className="chip-list">{graphEntities.map((e, i) => <span className="entity-chip" key={i}>{entityLabel(e)}</span>)}</div>
           </>}
           {graphRelationships.length > 0 && <>
             <h3>Knowledge graph relationships</h3>

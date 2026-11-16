@@ -1,43 +1,67 @@
-# CIF evaluation metrics starter
+# CIF 50-query benchmark: annotation and execution protocol
 
-This provides a reproducible evaluation harness for the existing CIF pipeline.
+## Dataset
+`ground_truth.jsonl` contains 50 source-grounded query cases:
+- 15 NVD CVE vulnerability investigations
+- 10 CISA Known Exploited Vulnerability investigations
+- 10 MITRE ATT&CK technique investigations
+- 8 MITRE malware investigations
+- 4 MITRE intrusion-set / threat actor investigations
+- 3 MITRE campaign investigations
 
-## Metrics implemented
+The current 50 rows are candidate cases. Their `annotation_status` is pending, so the prefilled `relevant_evidence` values are not gold labels and **must not be used to report retrieval quality** until a human has checked each query against the Neo4j Evidence records and marked the row `adjudicated`. Record the exact Evidence node IDs in `relevant_evidence`; do not assume a CVE, ATT&CK, or source-record identifier is an Evidence ID. The evaluator also recognizes linked entity IDs to support documented mappings, but human adjudication is still required.
 
-1. **Retrieval:** Precision@K, Recall@K, MRR@K, nDCG@K. Requires human-labelled relevant evidence keys.
-2. **Claim verification:** per-class precision, recall, F1 and support for Supported / Partially Supported / Unsupported, plus accuracy and macro-F1. Requires human labels for generated claims.
-3. **Belief revision:** exact belief-status accuracy against an independently assigned expected status. This is intentionally not called directional accuracy.
-4. **Performance:** mean, median and p95 end-to-end query latency, measured by the runner.
+## Ranked semantic evidence
+The retrieval pipeline now preserves the complete top-8 vector ranking in:
+`result.retrieval.ranked_semantic_evidence`
+Each record includes the fields returned by `VectorRetriever` (e.g. id, entity_id, source, claim, similarity, entities). The relevance-filtered subset remains separately available as `relevant_semantic_evidence`. Ranking and filtering behavior are unchanged.
 
-The evaluator skips unmeasurable metrics rather than inventing zeros. The example dataset is a schema template, not a labelled benchmark: replace the placeholder labels and evidence keys with manually verified annotations before reporting results.
+## Independent claim annotation
+Run the benchmark first. The runner creates a uniquely named claim annotation queue with every generated claim and CIF's predicted label. For each claim, an annotator must:
+1. Read the claim without treating CIF's predicted label as evidence.
+2. Check the source record(s) in the authoritative dataset/reference, and record exact `evidence_refs`.
+3. Assign exactly one label:
+   - `Supported`: all material factual parts are directly supported.
+   - `Partially Supported`: at least one material part is supported, but another is missing, over-specific, or not established.
+   - `Unsupported`: the cited evidence does not support the claim, or it conflicts with the source.
+4. Add a concise rationale and annotator identifier.
+5. Copy the exact generated claim text into that query's `claim_labels` list in `ground_truth.jsonl`, with `status` set to the independent label.
+6. Mark a query `adjudicated` only after its relevance labels (and claim labels, when present) have been independently checked. A pending row is excluded from retrieval metrics.
 
-## Install / run
+Do not label based on model agreement, similarity score alone, or CIF's verifier output. Ideally use two annotators and adjudicate disagreements. Keep the raw annotation queue and adjudication record for auditability.
 
-Run from the CIF repository root with the existing virtual environment activated.
+## Belief-transition annotation
+For each query, inspect the initial belief and the independently verified evidence. Add this object to its ground-truth row only after adjudication:
+```json
+"expected_belief_transition": {
+  "belief_id": "optional exact belief ID",
+  "previous_status": "needs_review",
+  "expected_new_status": "supported"
+}
+```
+Allowed statuses must match CIF's own vocabulary (e.g. `unknown`, `needs_review`, `supported`, `inconsistent`). The evaluator compares both previous and revised status. Do not derive expected status from the actual CIF revision; decide it independently from the source evidence and the declared project policy.
+
+## Run
+From the repository root with the existing virtual environment and local Neo4j/Ollama services running:
 
 ```powershell
-python scripts/run_cif_evaluation.py --dataset evaluation/ground_truth.jsonl
-python scripts/evaluate_cif.py --predictions evaluation/predictions.jsonl --ground-truth evaluation/ground_truth.jsonl --k 5
+python scripts/run_cif_evaluation.py --dataset evaluation/ground_truth.jsonl --output evaluation/predictions_run.jsonl --annotation-queue evaluation/claim_annotation_queue_run.jsonl
+python scripts/evaluate_cif.py --predictions evaluation/predictions_run.jsonl --dataset evaluation/ground_truth.jsonl --output evaluation/report_run.json --k 5
 ```
 
-Output: `evaluation/report.json`
+For a short smoke run, add `--limit 3` and choose new output paths. Existing files are never overwritten. The runner also chooses timestamped output names by default.
 
-The runner invokes `CRAGLlamaPipeline.run(query)` and closes the pipeline after the dataset. It does not edit your core pipeline files.
+## Graph/vector ablation
+Run graph-only, vector-only, and hybrid retrieval separately with:
 
-## Ground-truth format
+```powershell
+python scripts/run_retrieval_ablation.py --dataset evaluation/ground_truth.jsonl --output evaluation/retrieval_ablation_run.jsonl
+python scripts/evaluate_retrieval_ablation.py --predictions evaluation/retrieval_ablation_run.jsonl --dataset evaluation/ground_truth.jsonl --output evaluation/retrieval_ablation_report_run.json
+```
 
-Each line in `ground_truth.jsonl` is one JSON object:
+The graph-only mode uses exact CVE graph evidence for CVE queries and ranked entity graph matches for other queries. Hybrid mode places graph results first, then vector results, deduplicating by ID. It is simple graph-first concatenation, not Reciprocal Rank Fusion. The evaluator reports null metrics until labels are adjudicated.
 
-- `query`: exact query sent to CIF.
-- `relevant_evidence`: manually confirmed evidence keys. Key format is `source|claim` if the record has no explicit `evidence_id`, `id`, or `reference`; otherwise use that explicit identifier.
-- `claim_labels`: exact claim text and human-assigned label. Labels must be `Supported`, `Partially Supported`, or `Unsupported`.
-- `expected_belief_status`: independently adjudicated expected belief status, e.g. `needs_review`, `supported`, or `rejected`.
+The runner is sequential because the current pipeline owns stateful Neo4j resources. Expect the full run to take substantially longer than the single-query smoke test. Preserve the raw predictions.
 
-Do not label claims based only on CIF's own output. Verify against authoritative source material / the benchmark annotation protocol.
-
-## Important limitations
-
-- Your current CVE response's graph evidence record has `source` and `claim` but no explicit evidence ID. Therefore the retrieval evaluator uses `source|claim` as its key for that record.
-- The current output may not expose ranked semantic candidate records, even though it reports semantic candidate counts. In that case semantic retrieval ranking cannot be evaluated from that output. The script will evaluate only the evidence records actually returned.
-- This code does not compute ablation results. To compare graph-only, vector-only and hybrid retrieval, run each mode as a separate controlled experiment and record its mode and outputs. Do not infer ablation metrics from a single hybrid run.
-- Belief status accuracy is only a simple exact-match measure. To evaluate belief revision direction, create a separate human-labelled expected transition (`previous_status`, `expected_new_status`) after defining a revision policy.
+## Reporting
+Report retrieval metrics only for adjudicated queries with ranked records and a mapped relevant-evidence key. Report claim metrics only for exact-text claims with independent labels. Report belief-transition accuracy only for independently annotated transitions. Missing annotations or unmapped identifiers must be shown as coverage gaps, not converted to zero or inferred labels. Execution success and latency can be reported separately from analytical correctness. The evaluator can read the legacy predictions file whose records were joined by literal `\n`, but new runs are written as valid JSONL.

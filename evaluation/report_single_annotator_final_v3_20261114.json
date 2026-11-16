@@ -1,0 +1,758 @@
+{
+  "benchmark": {
+    "ground_truth_queries": 50,
+    "prediction_records": 50,
+    "queries_with_predictions": 50,
+    "pipeline_errors": 0,
+    "insufficient_evidence_outcomes": 0,
+    "successful_investigation_outcomes": 50,
+    "queries_with_adjudicated_relevance": 50,
+    "relevance_annotation_method_counts": {
+      "single_human_annotator": 50
+    },
+    "queries_with_ranked_semantic_records": 50,
+    "ranked_semantic_records_total": 400
+  },
+  "execution": {
+    "attempted_queries": 50,
+    "completed_without_pipeline_error": 50,
+    "pipeline_errors": 0,
+    "execution_success_rate": 1.0,
+    "note": "Execution success means no pipeline error; insufficient-evidence outcomes are counted as completed executions, not correct analyses."
+  },
+  "retrieval_at_5": {
+    "precision": 0.004,
+    "recall": 0.02,
+    "mrr": 0.005,
+    "ndcg": 0.00861353116146786,
+    "evaluated_queries": 50,
+    "scope": "Actual vector-ranked semantic evidence records returned by CIF."
+  },
+  "claim_verification": null,
+  "claim_annotation_coverage": {
+    "matched_human_labelled_claims": 0,
+    "generated_claims_pending_annotation": 373,
+    "note": "Only exact-text generated claims with human reference labels contribute to classification metrics."
+  },
+  "belief_transition": null,
+  "latency_ms": {
+    "mean": 9804.5654,
+    "median": 8935.119999999999,
+    "p95": 14005.26,
+    "measured_queries": 50
+  },
+  "claim_match_details": [],
+  "belief_transition_details": [],
+  "per_query": [
+    {
+      "query": "Investigate CVE-2026-0544. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 7,
+      "claim_labels_pending": 7
+    },
+    {
+      "query": "Investigate CVE-2026-21428. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Investigate CVE-2026-21436. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Investigate CVE-2026-21437. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 8,
+      "claim_labels_pending": 8
+    },
+    {
+      "query": "Investigate CVE-2026-0546. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Investigate CVE-2026-0547. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 7,
+      "claim_labels_pending": 7
+    },
+    {
+      "query": "Investigate CVE-2026-0565. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Investigate CVE-2026-0566. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 8,
+      "claim_labels_pending": 8
+    },
+    {
+      "query": "Investigate CVE-2026-0567. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 7,
+      "claim_labels_pending": 7
+    },
+    {
+      "query": "Investigate CVE-2026-0568. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Investigate CVE-2026-21429. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 5,
+      "claim_labels_pending": 5
+    },
+    {
+      "query": "Investigate CVE-2026-0569. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 10,
+      "claim_labels_pending": 10
+    },
+    {
+      "query": "Investigate CVE-2026-0570. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 5,
+      "claim_labels_pending": 5
+    },
+    {
+      "query": "Investigate CVE-2026-21430. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Investigate CVE-2026-21431. Explain the vulnerability, affected component, attack vector, impact, and supporting evidence.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 8,
+      "claim_labels_pending": 8
+    },
+    {
+      "query": "Assess CVE-2026-86950 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 6,
+      "claim_labels_pending": 6
+    },
+    {
+      "query": "Assess CVE-2026-88772 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 4,
+      "claim_labels_pending": 4
+    },
+    {
+      "query": "Assess CVE-2026-88771 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 6,
+      "claim_labels_pending": 6
+    },
+    {
+      "query": "Assess CVE-2026-67279 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 5,
+      "claim_labels_pending": 5
+    },
+    {
+      "query": "Assess CVE-2026-65660 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 4,
+      "claim_labels_pending": 4
+    },
+    {
+      "query": "Assess CVE-2026-87902 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 4,
+      "claim_labels_pending": 4
+    },
+    {
+      "query": "Assess CVE-2026-5430 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Assess CVE-2026-71362 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 8,
+      "claim_labels_pending": 8
+    },
+    {
+      "query": "Assess CVE-2026-93952 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 5,
+      "claim_labels_pending": 5
+    },
+    {
+      "query": "Assess CVE-2026-94127 listed in the CISA Known Exploited Vulnerabilities catalog. Summarize the affected vendor/product, vulnerability, exploitation status, and remediation guidance.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 4,
+      "claim_labels_pending": 4
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Extra Window Memory Injection. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 5,
+      "claim_labels_pending": 5
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Scheduled Task. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 7,
+      "claim_labels_pending": 7
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Socket Filters. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 7,
+      "claim_labels_pending": 7
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Indicator Removal from Tools. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 6,
+      "claim_labels_pending": 6
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Archive via Utility. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique VNC. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 6,
+      "claim_labels_pending": 6
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Windows Management Instrumentation. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Exploitation for Defense Impairment. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 4,
+      "claim_labels_pending": 4
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Malicious Shell Modification. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 6,
+      "claim_labels_pending": 6
+    },
+    {
+      "query": "Analyze the MITRE ATT&CK technique Screen Capture. Describe its behavior, execution method, and how defenders can detect or mitigate it.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 7,
+      "claim_labels_pending": 7
+    },
+    {
+      "query": "Investigate the malware HDoor. Summarize its capabilities, behavior, and relationships to known cyber threats.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 7,
+      "claim_labels_pending": 7
+    },
+    {
+      "query": "Investigate the malware TrickBot. Summarize its capabilities, behavior, and relationships to known cyber threats.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 4,
+      "claim_labels_pending": 4
+    },
+    {
+      "query": "Investigate the malware cd00r. Summarize its capabilities, behavior, and relationships to known cyber threats.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Investigate the malware PowerDuke. Summarize its capabilities, behavior, and relationships to known cyber threats.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 6,
+      "claim_labels_pending": 6
+    },
+    {
+      "query": "Investigate the malware EKANS. Summarize its capabilities, behavior, and relationships to known cyber threats.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 14,
+      "claim_labels_pending": 14
+    },
+    {
+      "query": "Investigate the malware BLINDINGCAN. Summarize its capabilities, behavior, and relationships to known cyber threats.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 6,
+      "claim_labels_pending": 6
+    },
+    {
+      "query": "Investigate the malware Ninja. Summarize its capabilities, behavior, and relationships to known cyber threats.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 10,
+      "claim_labels_pending": 10
+    },
+    {
+      "query": "Investigate the malware Pikabot. Summarize its capabilities, behavior, and relationships to known cyber threats.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 7,
+      "claim_labels_pending": 7
+    },
+    {
+      "query": "Profile the threat actor APT38. Summarize its known operations, targeting, and associated techniques or malware.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 6,
+      "claim_labels_pending": 6
+    },
+    {
+      "query": "Profile the threat actor Indrik Spider. Summarize its known operations, targeting, and associated techniques or malware.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 14,
+      "claim_labels_pending": 14
+    },
+    {
+      "query": "Profile the threat actor NEODYMIUM. Summarize its known operations, targeting, and associated techniques or malware.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 8,
+      "claim_labels_pending": 8
+    },
+    {
+      "query": "Profile the threat actor BlackByte. Summarize its known operations, targeting, and associated techniques or malware.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 9,
+      "claim_labels_pending": 9
+    },
+    {
+      "query": "Investigate the cyber campaign Operation Dream Job. Summarize its objectives, targets, and documented techniques or threat-actor relationships.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 16,
+      "claim_labels_pending": 16
+    },
+    {
+      "query": "Investigate the cyber campaign KV Botnet Activity. Summarize its objectives, targets, and documented techniques or threat-actor relationships.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 13,
+      "claim_labels_pending": 13
+    },
+    {
+      "query": "Investigate the cyber campaign FrostyGoop Incident. Summarize its objectives, targets, and documented techniques or threat-actor relationships.",
+      "pipeline_status": "success",
+      "ranked_semantic_evidence_count": 8,
+      "retrieval_at_5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0
+      },
+      "claim_labels_matched": 0,
+      "generated_claims": 4,
+      "claim_labels_pending": 4
+    }
+  ],
+  "skipped_or_unmeasurable": {
+    "belief_transition_labels_missing": 50
+  },
+  "interpretation": [
+    "Retrieval scores use the saved ranked semantic vector results, not candidate counts or graph-only evidence.",
+    "Claim metrics include only exact generated-claim matches with human reference labels.",
+    "Belief transition metrics compare both previous and expected revised statuses.",
+    "Null metrics mean there are not enough human reference labels; they are not zero scores.",
+    "A benchmark is not research-grade until annotation coverage and query diversity are reviewed."
+  ]
+}

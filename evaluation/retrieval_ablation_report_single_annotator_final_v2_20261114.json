@@ -1,0 +1,42 @@
+{
+  "benchmark": {
+    "ground_truth_queries": 50,
+    "prediction_records": 50,
+    "adjudicated_relevance_queries": 50,
+    "relevance_annotation_method_counts": {
+      "single_human_annotator": 50
+    }
+  },
+  "k": 5,
+  "modes": {
+    "graph_only": {
+      "precision": 0.2,
+      "recall": 1.0,
+      "mrr": 0.96,
+      "ndcg": 0.9704743802857166,
+      "evaluated_queries": 50
+    },
+    "vector_only": {
+      "precision": 0.004,
+      "recall": 0.02,
+      "mrr": 0.005,
+      "ndcg": 0.00861353116146786,
+      "evaluated_queries": 50
+    },
+    "hybrid_graph_first": {
+      "precision": 0.2,
+      "recall": 1.0,
+      "mrr": 0.96,
+      "ndcg": 0.9704743802857166,
+      "evaluated_queries": 50
+    }
+  },
+  "skipped_or_unmeasurable": {
+    "pipeline_errors": 0,
+    "pending_annotations": 0,
+    "missing_relevance_labels": 0,
+    "missing_ranked_results": 0
+  },
+  "hybrid_definition": "Graph-first concatenation with ID deduplication followed by vector results; not Reciprocal Rank Fusion.",
+  "interpretation": "Metrics are null until human-reviewed relevance annotations exist. Retrieval mode execution is not evidence of analytical correctness."
+}

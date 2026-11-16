@@ -1,0 +1,57 @@
+﻿metric,value
+experiment,Complete CIF End-to-End Evaluation
+dataset,C:\Users\medas\Documents\CIF-Cybersecurity\evaluation\ground_truth.jsonl
+total_queries,50
+execution.successful,26
+execution.insufficient_evidence,24
+execution.failed,0
+execution.success_rate_percent,52.0
+execution.mean_latency_ms,8259.884442001348
+execution.median_latency_ms,7852.721000017482
+execution.p95_latency_ms,10858.905200002482
+retrieval.scope,Ranked semantic evidence returned by complete CIF; unranked graph context is not treated as ranked evidence.
+retrieval.evaluated_queries,50
+retrieval.queries_with_ranked_evidence,50
+retrieval.precision_at_5,0.004
+retrieval.recall_at_5,0.02
+retrieval.mrr,0.005
+retrieval.ndcg_at_5,0.00861353116146786
+retrieval.hit_rate_at_5,0.02
+adaptive_retrieval.average_attempts,2
+adaptive_retrieval.accepted_on_first_attempt,25
+adaptive_retrieval.required_multiple_attempts,25
+adaptive_retrieval.rejected,24
+adaptive_retrieval.final_decision_distribution.accept,25
+adaptive_retrieval.final_decision_distribution.reject,24
+adaptive_retrieval.final_decision_distribution.accept_with_review,1
+claim_verification_internal_heuristic.total_claims,192
+claim_verification_internal_heuristic.status_distribution.Supported,161
+claim_verification_internal_heuristic.status_distribution.Unsupported,8
+claim_verification_internal_heuristic.status_distribution.Partially Supported,23
+claim_verification_internal_heuristic.warning,"Internal heuristic verifier outputs, not independently annotated factual accuracy."
+multi_agent_verification.evidence_agent.Needs Review,8
+multi_agent_verification.evidence_agent.Supported,8
+multi_agent_verification.evidence_agent.Partially Supported,10
+multi_agent_verification.graph_agent.Supported,25
+multi_agent_verification.graph_agent.No Graph Entities,1
+multi_agent_verification.consistency_agent.Consistent,24
+multi_agent_verification.consistency_agent.Inconsistent,1
+multi_agent_verification.consistency_agent.Needs Review,1
+multi_agent_verification.consensus.Needs Review,18
+multi_agent_verification.consensus.Verified,8
+belief_and_hypothesis.total_beliefs,25
+belief_and_hypothesis.belief_status_distribution.simulation_proposed,17
+belief_and_hypothesis.belief_status_distribution.simulation_supported,8
+belief_and_hypothesis.total_hypotheses,25
+belief_and_hypothesis.hypothesis_status_distribution.needs_review,17
+belief_and_hypothesis.hypothesis_status_distribution.verified,8
+belief_and_hypothesis.total_belief_revisions,25
+belief_and_hypothesis.simulation_belief_revisions,25
+simulation.queries_with_simulation,26
+simulation.completed_simulations,26
+simulation.hypothesis_evaluation_status_distribution.proposed,17
+simulation.hypothesis_evaluation_status_distribution.supported,8
+decision_engine.decision_status_distribution.review,18
+decision_engine.decision_status_distribution.proceed,8
+decision_engine.risk_level_distribution.medium,18
+decision_engine.risk_level_distribution.high,8

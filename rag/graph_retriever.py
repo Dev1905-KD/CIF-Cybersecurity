@@ -19,17 +19,25 @@ class GraphRetriever:
             v.id AS cve,
             v.description AS description,
 
-            collect(DISTINCT {
-                vendor: p.vendor,
-                product: p.name
-            }) AS products,
+            [product IN collect(DISTINCT CASE
+                WHEN p IS NULL THEN null
+                ELSE {
+                    vendor: p.vendor,
+                    product: p.name
+                }
+            END) WHERE product IS NOT NULL] AS products,
 
-            collect(DISTINCT {
-                source: e.source,
-                type: e.evidence_type,
-                claim: e.claim,
-                date_added: e.date_added
-            }) AS evidence
+            [evidence IN collect(DISTINCT CASE
+                WHEN e IS NULL THEN null
+                ELSE {
+                    id: e.id,
+                    entity_id: v.id,
+                    source: e.source,
+                    type: e.evidence_type,
+                    claim: e.claim,
+                    date_added: e.date_added
+                }
+            END) WHERE evidence IS NOT NULL] AS evidence
         """
 
         with self.connection.driver.session() as session:
