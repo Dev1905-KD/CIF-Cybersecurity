@@ -21,21 +21,18 @@ class EvidenceAgent:
         )
 
         supported = 0
-        partial = 0
-        unsupported = 0
+        contradicted = 0
+        insufficient = 0
 
         for result in results:
 
-            status = result["status"]
-
-            if status == "Supported":
+            verdict = result.get("verdict")
+            if verdict == "supported" or result.get("status") == "Supported":
                 supported += 1
-
-            elif status == "Partially Supported":
-                partial += 1
-
-            elif status == "Unsupported":
-                unsupported += 1
+            elif verdict == "contradicted":
+                contradicted += 1
+            else:
+                insufficient += 1
 
         total = len(results)
 
@@ -43,13 +40,13 @@ class EvidenceAgent:
 
             overall_status = "No claims"
 
-        elif unsupported > 0:
+        elif contradicted > 0:
 
             overall_status = "Needs Review"
 
-        elif partial > 0:
+        elif insufficient > 0:
 
-            overall_status = "Partially Supported"
+            overall_status = "Needs Review"
 
         else:
 
@@ -60,7 +57,10 @@ class EvidenceAgent:
             "status": overall_status,
             "total_claims": total,
             "supported": supported,
-            "partially_supported": partial,
-            "unsupported": unsupported,
+            "contradicted": contradicted,
+            "insufficient_evidence": insufficient,
+            # Kept for compatibility with saved reports and consumers.
+            "partially_supported": 0,
+            "unsupported": contradicted + insufficient,
             "claims": results
         }

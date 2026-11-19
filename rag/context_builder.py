@@ -4,6 +4,7 @@ def build_context(result):
         return "No relevant evidence was retrieved."
 
     context = []
+    rendered_evidence_ids = set()
 
     if result.get("cve"):
         context.append(f"CVE: {result['cve']}")
@@ -22,14 +23,25 @@ def build_context(result):
     if result.get("evidence"):
         context.append("\nGraph Evidence:")
         for evidence in result["evidence"]:
+            evidence_id = evidence.get("id")
+            if evidence_id and evidence_id in rendered_evidence_ids:
+                continue
+            if evidence_id:
+                rendered_evidence_ids.add(evidence_id)
             context.append(
-                f"- Source: {evidence.get('source', 'Unknown')}; "
+                f"- Evidence ID: {evidence.get('id') or 'Not recorded'}; "
+                f"Source: {evidence.get('source', 'Unknown')}; "
                 f"Claim: {evidence.get('claim', '')}"
             )
 
     if result.get("semantic_evidence"):
         context.append("\nSemantic Evidence (vector search):")
         for item in result["semantic_evidence"]:
+            evidence_id = item.get("id")
+            if evidence_id and evidence_id in rendered_evidence_ids:
+                continue
+            if evidence_id:
+                rendered_evidence_ids.add(evidence_id)
             entities = item.get("entities") or []
             entity_names = [
                 entity.get("name") or entity.get("id")
@@ -37,7 +49,8 @@ def build_context(result):
                 if entity.get("name") or entity.get("id")
             ]
             context.append(
-                f"- Similarity: {item.get('similarity', 0):.4f}; "
+                f"- Evidence ID: {item.get('id') or 'Not recorded'}; "
+                f"Similarity: {item.get('similarity', 0):.4f}; "
                 f"Source: {item.get('source') or 'Unknown'}; "
                 f"STIX type: {item.get('stix_type') or 'Unknown'}; "
                 f"Source type: {item.get('source_type') or 'Unknown'}; "
@@ -66,6 +79,9 @@ def build_context(result):
                 f"ID: {entity.get('entity_id') or 'N/A'}; "
                 f"Type: {', '.join(labels) or 'Unknown'}; "
                 f"Source: {entity.get('source') or 'Not recorded'}; "
+                f"Exact ID match: {entity.get('exact_id_match', False)}; "
+                f"Specific identifier match: {entity.get('identifier_match', False)}; "
+                f"Name match score: {entity.get('name_match_score', 0)}; "
                 f"Description: {entity.get('entity_description') or 'Not available'}"
             )
             for relationship in entity.get("connections") or []:

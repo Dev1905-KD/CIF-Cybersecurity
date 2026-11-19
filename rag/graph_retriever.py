@@ -35,6 +35,7 @@ class GraphRetriever:
                     source: e.source,
                     type: e.evidence_type,
                     claim: e.claim,
+                    reference: e.reference,
                     date_added: e.date_added
                 }
             END) WHERE evidence IS NOT NULL] AS evidence

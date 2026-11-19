@@ -99,9 +99,15 @@ def grade_retrieval(context):
     if graph_entities:
         score += 1
         reasons.append(f"{len(graph_entities)} knowledge graph matches found")
-        if any((item.get("name_match_score") or 0) > 0 for item in graph_entities):
+        if any(
+            item.get("exact_id_match") or item.get("identifier_match")
+            for item in graph_entities
+        ):
             score += 2
-            reasons.append("Investigation entity matched a graph entity name")
+            reasons.append("Investigation identifier matched a graph entity")
+        if any((item.get("name_match_score") or 0) >= 0.5 for item in graph_entities):
+            score += 2
+            reasons.append("Investigation query matched a graph entity name")
         if any(item.get("entity_description") for item in graph_entities):
             score += 1
             reasons.append("Knowledge graph descriptions available")

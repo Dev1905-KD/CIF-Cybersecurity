@@ -1,5 +1,10 @@
 # CIF 50-query benchmark: annotation and execution protocol
 
+## Visual results
+
+See [visual_results.md](visual_results.md) for the saved retrieval, latency, and annotation coverage charts. These figures use single-annotator evaluation files and are preliminary; the current ground_truth.jsonl benchmark still needs independent adjudication before its scores are reported as final.
+
+
 ## Dataset
 `ground_truth.jsonl` contains 50 source-grounded query cases:
 - 15 NVD CVE vulnerability investigations

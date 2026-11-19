@@ -264,10 +264,41 @@ class CRAGLlamaPipeline:
                 errors="backslashreplace"
             ).decode(output_encoding)
             print(safe_context)
+        verification_evidence = []
+        retrieval = retrieval_result
+        graph_retrieval = retrieval.get("graph_retrieval") or {}
+        graph_context = graph_retrieval.get("context") or {}
+        for item in graph_context.get("evidence", []) or []:
+            verification_evidence.append({
+                "evidence_id": item.get("id"),
+                "source": item.get("source"),
+                "reference": item.get("reference"),
+                "claim": item.get("claim"),
+            })
+        for item in retrieval.get("relevant_semantic_evidence", []) or []:
+            verification_evidence.append({
+                "evidence_id": item.get("id"),
+                "source": item.get("source"),
+                "reference": item.get("reference"),
+                "claim": item.get("claim"),
+            })
+        for item in retrieval.get("general_graph_retrieval", {}).get("connections", []) or []:
+            verification_evidence.append({
+                "evidence_id": item.get("entity_id"),
+                "source": item.get("source") or "Knowledge Graph",
+                "entity_name": item.get("entity_name"),
+                "entity_description": item.get("entity_description"),
+            })
+        if graph_context.get("description"):
+            verification_evidence.append({
+                "evidence_id": graph_context.get("cve") or retrieval.get("cve") or "graph-cve-description",
+                "source": "Knowledge Graph",
+                "description": graph_context["description"],
+            })
         claim_verification = (
             self.verifier.verify_claims(
                 answer,
-                context
+                verification_evidence
             )
         )
 
@@ -278,7 +309,7 @@ class CRAGLlamaPipeline:
         evidence_agent_result = (
             self.evidence_agent.verify(
                 answer,
-                context
+                verification_evidence
             )
         )
 
